@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Activities | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"><link rel="stylesheet" th:href="@{/css/directory.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page">
+    <section class="catalog-header"><h1>Upcoming activities</h1><p>Explore training courses and events taking place at the university.</p></section>
+    <div class="notice error" th:if="${error}" th:text="${error}" role="alert"></div>
+    <form class="search-bar" method="get" th:action="@{/directory}">
+        <div class="search-field"><label for="keyword">Search by title</label><input id="keyword" name="keyword" th:value="${keyword}" placeholder="Search activities"></div>
+        <div><label for="type">Activity type</label><select id="type" name="type"><option value="">All activities</option><option th:each="item : ${types}" th:value="${item}" th:selected="${item == selectedType}" th:text="${item.name() == 'COURSE' ? 'Training courses' : 'University events'}"></option></select></div>
+        <button type="submit">Search</button><a class="button secondary" th:href="@{/directory}">Clear</a>
+    </form>
+    <p class="muted" th:text="|${#lists.size(activities)} activities found|"></p>
+    <div class="activity-grid">
+        <article class="activity-card" th:each="activity : ${activities}">
+            <div class="date-strip"><strong th:text="${#temporals.format(activity.activityDate, 'dd')}"></strong><span th:text="${#temporals.format(activity.activityDate, 'MMM')}"></span><span th:text="${#temporals.format(activity.activityDate, 'yyyy')}"></span></div>
+            <div class="card-info"><span class="activity-type" th:text="${activity.type.name() == 'COURSE' ? 'Training course' : 'University event'}"></span><h2 th:text="${activity.title}"></h2><p><span th:text="${#temporals.format(activity.activityTime, 'HH:mm')}"></span> &middot; <span th:text="${activity.location}"></span></p><a th:href="@{/directory/{id}(id=${activity.activityId})}">View details &rarr;</a></div>
+        </article>
+    </div>
+    <p class="panel" th:if="${#lists.isEmpty(activities)}">No upcoming activities match your search.</p>
+</main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>

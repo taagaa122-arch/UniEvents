@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Activity details | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"><link rel="stylesheet" th:href="@{/css/directory.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page">
+    <p><a th:href="@{/directory}">&larr; All activities</a></p>
+    <div class="notice" th:if="${message}" th:text="${message}" role="status"></div>
+    <div class="notice error" th:if="${error}" th:text="${error}" role="alert"></div>
+    <div class="detail-layout">
+        <section class="panel"><span class="activity-type" th:text="${activity.type.name() == 'COURSE' ? 'Training course' : 'University event'}"></span><h1 th:text="${activity.title}"></h1><h2>About this activity</h2><p class="detail-description" th:text="${activity.description}"></p></section>
+        <section class="panel"><h2>Schedule</h2><dl><dt>Date</dt><dd th:text="${#temporals.format(activity.activityDate, 'dd MMM yyyy')}"></dd><dt>Time</dt><dd th:text="${#temporals.format(activity.activityTime, 'HH:mm')}"></dd><dt>Location</dt><dd th:text="${activity.location}"></dd></dl>
+            <p class="notice" th:if="${booked}">You are registered for this activity.</p>
+            <p class="muted" th:if="${!upcoming and !booked}">Registration is closed for this activity.</p>
+            <form th:if="${upcoming and !booked}" method="post" th:action="@{/bookings/{id}(id=${activity.activityId})}"><button type="submit">Register for activity</button></form>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>
