@@ -1,0 +1,23 @@
+.catalog-header { background: #e1e8da; border-left: 6px solid #c5a76c; padding: 24px; margin-bottom: 24px; }
+.catalog-header p { margin: 0; }
+.search-bar { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.search-field { flex: 1; min-width: 200px; }
+.search-bar label { display: block; margin-bottom: 7px; font-size: 14px; }
+.search-field input { width: 100%; }
+.activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.activity-card { display: flex; background: white; border: 1px solid #d2ddcf; min-height: 180px; }
+.date-strip { width: 86px; flex: 0 0 86px; background: #e6ebdf; padding: 20px 6px; text-align: center; border-right: 1px solid #d2ddcf; color: #264c40; }
+.date-strip strong { font-size: 33px; display: block; margin-bottom: 3px; }
+.date-strip span { display: block; font-size: 14px; }
+.card-info { padding: 18px 20px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.card-info h2 { margin: 9px 0; font-size: 20px; }
+.card-info p { margin: 5px 0 13px; font-size: 14px; }
+.activity-type { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #6b5a37; }
+.detail-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+.detail-layout .panel h2 { margin-top: 0; }
+.detail-description { white-space: pre-line; overflow-wrap: anywhere; }
+.detail-layout dl { margin: 0; }
+.detail-layout dt { color: #52645d; margin: 14px 0 4px; }
+.detail-layout dd { margin: 0; font-weight: bold; }
+.detail-layout form { margin-top: 22px; }
+@media(max-width: 780px) { .activity-grid, .detail-layout { grid-template-columns: 1fr; } }
