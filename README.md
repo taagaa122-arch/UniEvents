@@ -1,4 +1,4 @@
-# UniEvents
+# 🎓 UniEvents
 
 University Training Courses and Events Management System — CS3809.
 
