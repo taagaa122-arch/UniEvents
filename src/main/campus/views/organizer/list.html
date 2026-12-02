@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage activities | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"><link rel="stylesheet" th:href="@{/css/organizer.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page">
+    <div class="page-heading"><div><h1>Manage activities</h1><p class="muted">Training courses and university events.</p></div><a class="button" th:href="@{/organizer/new}">+ Add activity</a></div>
+    <div class="notice" th:if="${message}" th:text="${message}" role="status"></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Activity</th><th>Type</th><th>Date</th><th>Time</th><th>Location</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="activity : ${activities}">
+                <td th:text="${activity.title}"></td><td><span class="type-label" th:text="${activity.type}"></span></td>
+                <td th:text="${activity.activityDate}"></td><td th:text="${#temporals.format(activity.activityTime, 'HH:mm')}"></td><td th:text="${activity.location}"></td>
+                <td><div class="actions"><a class="button secondary" th:href="@{/organizer/edit/{id}(id=${activity.activityId})}">Edit</a>
+                    <form method="post" th:action="@{/organizer/delete/{id}(id=${activity.activityId})}" onsubmit="return confirm('Delete this activity and all its registrations?');"><button class="danger" type="submit">Delete</button></form>
+                </div></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(activities)}"><td colspan="6">No activities have been added.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>

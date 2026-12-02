@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Activity form | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"><link rel="stylesheet" th:href="@{/css/organizer.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page">
+    <p><a th:href="@{/organizer}">Manage activities</a> / Activity form</p>
+    <h1 th:text="${editing ? 'Edit activity' : 'Add activity'}"></h1>
+    <form class="panel activity-form" method="post" th:action="@{${formAction}}" th:object="${form}">
+        <div class="notice error" th:if="${#fields.hasAnyErrors()}">Please correct the highlighted information.</div>
+        <div class="form-fields">
+            <div class="field wide"><label for="title">Activity title</label><input th:field="*{title}" required maxlength="120"><span class="field-error" th:errors="*{title}"></span></div>
+            <div class="field"><label for="type">Type</label><select th:field="*{type}" required><option value="">Choose a type</option><option th:each="type : ${types}" th:value="${type}" th:text="${type.name() == 'COURSE' ? 'Training course' : 'University event'}"></option></select><span class="field-error" th:errors="*{type}"></span></div>
+            <div class="field"><label for="location">Location</label><input th:field="*{location}" required maxlength="150"><span class="field-error" th:errors="*{location}"></span></div>
+            <div class="field"><label for="activityDate">Date</label><input type="date" th:field="*{activityDate}" required><span class="field-error" th:errors="*{activityDate}"></span></div>
+            <div class="field"><label for="activityTime">Time</label><input type="time" th:field="*{activityTime}" required><span class="field-error" th:errors="*{activityTime}"></span></div>
+            <div class="field wide"><label for="description">Description</label><textarea th:field="*{description}" required maxlength="2000"></textarea><span class="field-error" th:errors="*{description}"></span></div>
+        </div>
+        <div class="actions"><button type="submit">Save activity</button><a class="button secondary" th:href="@{/organizer}">Cancel</a></div>
+    </form>
+</main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>
