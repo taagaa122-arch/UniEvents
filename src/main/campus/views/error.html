@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request error | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"></head>
+<body>
+<main class="page"><section class="panel"><h1>Unable to complete the request</h1><p th:if="${status == 404}">The requested page or activity was not found.</p><p th:if="${status != 404}">Please check your request or try again later.</p><p class="muted" th:text="|Status: ${status}|">Status</p><a class="button" th:href="@{/}">Return to UniEvents</a></section></main>
+</body>
+</html>

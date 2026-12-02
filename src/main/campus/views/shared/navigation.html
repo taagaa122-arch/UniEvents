@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="site-bar" th:fragment="bar">
+    <div class="bar-inner">
+        <a class="brand" th:href="@{/}">UniEvents</a>
+        <nav class="nav-links">
+            <a sec:authorize="hasRole('STUDENT')" th:href="@{/directory}">Activities</a>
+            <a sec:authorize="hasRole('STUDENT')" th:href="@{/bookings}">My registrations</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/organizer}">Manage activities</a>
+        </nav>
+        <div class="user-area" sec:authorize="isAuthenticated()">
+            <span sec:authentication="name"></span>
+            <form th:action="@{/signout}" method="post"><button class="signout" type="submit">Sign out</button></form>
+        </div>
+    </div>
+</header>
+<footer th:fragment="foot">UniEvents &middot; University Training Courses and Events</footer>
+</body>
+</html>
