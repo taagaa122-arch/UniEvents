@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My registrations | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"><link rel="stylesheet" th:href="@{/css/booking.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page">
+    <div class="registration-heading"><h1>My registrations</h1><p class="muted">Activities you have registered for using your account.</p></div>
+    <p th:text="|${#lists.size(bookings)} registrations|"></p>
+    <section class="registration-list">
+        <article class="registration" th:each="booking : ${bookings}">
+            <div><h2><a th:href="@{/directory/{id}(id=${booking.activity.activityId})}" th:text="${booking.activity.title}"></a></h2><p th:text="${booking.activity.type.name() == 'COURSE' ? 'Training course' : 'University event'}"></p><p><span th:text="${booking.activity.activityDate}"></span> &middot; <span th:text="${#temporals.format(booking.activity.activityTime, 'HH:mm')}"></span> &middot; <span th:text="${booking.activity.location}"></span></p></div>
+            <div class="registration-meta"><strong>Registered on</strong><p th:text="${#temporals.format(booking.registeredAt, 'dd MMM yyyy, HH:mm')}"></p><a th:href="@{/directory/{id}(id=${booking.activity.activityId})}">Activity details</a></div>
+        </article>
+    </section>
+    <div class="panel" th:if="${#lists.isEmpty(bookings)}"><p>You have not registered for any activities yet.</p><a class="button" th:href="@{/directory}">Browse activities</a></div>
+</main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>
