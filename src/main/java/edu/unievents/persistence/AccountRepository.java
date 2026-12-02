@@ -1,0 +1,9 @@
+package edu.unievents.persistence;
+
+import edu.unievents.core.Account;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface AccountRepository extends JpaRepository<Account, Long> {
+    Optional<Account> findByEmailIgnoreCase(String email);
+}

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; font-size: 16px; color: #243b38; background: #f5f6f0; }
+a { color: #155e55; }
+header.site-bar { background: #183e39; color: white; border-bottom: 5px solid #c5a76c; }
+.bar-inner { max-width: 1120px; margin: auto; min-height: 72px; display: flex; align-items: center; gap: 24px; padding: 14px 24px; flex-wrap: wrap; }
+.brand { font-size: 24px; color: white; text-decoration: none; font-weight: bold; }
+.nav-links { display: flex; align-items: center; gap: 20px; flex: 1; flex-wrap: wrap; }
+.nav-links a { color: #f3f5ec; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.user-area { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+main.page { max-width: 1120px; margin: 35px auto 60px; padding: 0 24px; min-height: 65vh; }
+h1 { font-size: 30px; margin: 0 0 12px; }
+h2 { font-size: 21px; }
+p { line-height: 1.55; }
+.muted { color: #52645d; }
+button, .button { display: inline-block; font: inherit; background: #1f685b; color: white; text-decoration: none; border: 1px solid #1f685b; border-radius: 3px; padding: 10px 16px; cursor: pointer; text-align: center; }
+button:hover, .button:hover { background: #164b42; }
+button.secondary, .button.secondary { background: white; color: #1f685b; }
+button.danger { background: white; color: #923e32; border-color: #923e32; }
+button.signout { background: transparent; color: white; border-color: #b4c7ba; padding: 6px 11px; }
+input, select, textarea { font: inherit; color: inherit; padding: 10px; border: 1px solid #9eaaa1; background: white; border-radius: 3px; max-width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #498a7c; outline-offset: 1px; }
+label { font-weight: bold; }
+.notice { padding: 12px 15px; border-left: 4px solid #40846b; background: #e4eee3; margin: 18px 0; }
+.notice.error { border-color: #b35442; background: #f8e7e2; color: #76372d; }
+.field-error { margin: 5px 0; color: #923e32; font-size: 14px; }
+.panel { background: white; border: 1px solid #d7dfd6; padding: 24px; }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.actions form, .user-area form { margin: 0; }
+footer { max-width: 1120px; margin: auto; padding: 20px 24px; border-top: 1px solid #d2d9cd; color: #52645d; font-size: 14px; }
+@media (max-width: 650px) { .bar-inner { gap: 12px; } .nav-links { flex-basis: 100%; order: 3; } main.page { margin-top: 22px; padding: 0 15px; } .panel { padding: 15px; } }
