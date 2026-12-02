@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Access denied | UniEvents</title><link rel="stylesheet" th:href="@{/css/base.css}"></head>
+<body>
+<header th:replace="~{shared/navigation :: bar}"></header>
+<main class="page"><section class="panel"><h1>Access denied</h1><p>You do not have permission to open this page.</p><a class="button" th:href="@{/}">Return to your home page</a></section></main>
+<footer th:replace="~{shared/navigation :: foot}"></footer>
+</body>
+</html>
