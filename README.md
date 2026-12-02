@@ -4,6 +4,8 @@ University Training Courses and Events Management System — CS3809.
 
 A Java web application for browsing university activities, managing courses and events, and registering students. Built with Java 17, Spring Boot, Thymeleaf and MySQL. The project is a reference implementation and learning aid; acknowledge AI assistance as required by the course, and record actual student contributions and reviews.
 
+<img width="1141" height="608" alt="image" src="https://github.com/user-attachments/assets/4f90ce6f-8929-413b-8fb1-9945fbf38a90" />
+
 ## Project Demo
 
 [Watch Project Demo](/demo.mp4)
